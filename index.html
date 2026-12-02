@@ -97,11 +97,59 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 .rev{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) 48px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-top:1px solid rgba(27,42,33,.18)}
 .rev.head{border:0;padding:0 0 8px;font-size:15px;font-weight:600;color:#8a5d00}
 .rev .what{font-weight:600;font-size:1.05em}
-.rev .was{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--pmute);background:rgba(27,42,33,.06);padding:12px 16px;border-radius:10px}
-.rev .now{font-family:'Fraunces',Georgia,serif;font-size:1.08em;background:#fff8e4;border:1px solid #e8cf8c;padding:12px 16px;border-radius:10px}
+.rev .was,.rcard .was{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--pmute);background:rgba(27,42,33,.06);padding:12px 16px;border-radius:10px}
+.rev .now,.rcard .now{font-family:'Fraunces',Georgia,serif;font-size:1.08em;background:#fff8e4;border:1px solid #e8cf8c;padding:12px 16px;border-radius:10px}
 .arrow{width:48px;height:20px}
 .arrow path{stroke:#8a5d00;stroke-width:2.5;fill:none}
 .keep{margin-top:26px;color:var(--pmute);max-width:52em}
+
+/* tools + findings */
+.cite{display:inline-block;font:600 13px/1 'Instrument Sans',Arial,sans-serif;color:var(--gold);border:1px solid rgba(253,181,21,.5);border-radius:999px;padding:5px 10px;margin-bottom:12px}
+.card .punch{margin-top:12px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.2em;color:var(--gold)}
+.card .num{display:block;font:600 clamp(40px,4vw,64px)/1 'Fraunces',Georgia,serif;color:var(--gold);margin-bottom:12px}
+.aside{margin-top:clamp(18px,2.2vw,36px);font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(17px,1.25vw,22px);color:var(--sage);max-width:52em}
+
+/* tree cards: one per tree, add more and the row reflows */
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2.4vw,40px);margin-top:clamp(14px,2vw,32px)}
+.tcard{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.6vw,26px);cursor:zoom-in;transition:border-color .25s}
+.tcard:hover,.tcard:focus-within{border-color:rgba(253,181,21,.6)}
+.tcard .zoom{all:unset;display:block;cursor:zoom-in;border-radius:14px;background:radial-gradient(ellipse at 50% 80%,#1e3d2e,transparent 70%)}
+.tcard .zoom:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tcard svg{display:block;width:100%;height:clamp(170px,34svh,380px);transform-origin:50% 92%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover svg,.tcard .zoom:focus-visible svg{transform:scale(1.1)}
+.tcard h3{margin-top:14px}
+.tcard .where{color:var(--gold);font-weight:600;font-size:.85em;margin-bottom:6px}
+.tcard p:last-child{color:var(--mute)}
+#zoom{border:1px solid var(--line);border-radius:24px;background:var(--deep);color:var(--ink);padding:clamp(16px,2vw,28px);width:min(92vw,620px);max-height:94svh;overflow:auto}
+#zoom::backdrop{background:rgba(6,14,10,.84)}
+#zoom .zart{display:block;width:100%;height:min(70svh,640px)}
+#zoom h3{margin:12px 0 2px}
+#zoom p{color:var(--gold);font-weight:600;font-size:.9em}
+#zoom .x{position:absolute;top:14px;right:14px;z-index:1;font:600 14px 'Instrument Sans',Arial,sans-serif;color:var(--pink);background:var(--gold);border:0;border-radius:999px;padding:0 16px;height:36px;cursor:pointer}
+#zoom .x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* revision cards: change, original, revised, why */
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,30px);margin-top:clamp(8px,1.2vw,20px)}
+.rcards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rcard{background:rgba(255,255,255,.55);border:1px solid rgba(27,42,33,.14);border-radius:18px;padding:clamp(16px,1.5vw,26px);display:flex;flex-direction:column;gap:8px}
+.rcard h3{font-size:clamp(20px,1.45vw,26px);margin:0 0 4px}
+.rcard .was,.rcard .now{padding:10px 14px;font-size:.98em;line-height:1.4}
+.rcard .arrow{transform:rotate(90deg);margin:10px auto;flex:none}
+.rcard .why{margin-top:auto;padding-top:10px;border-top:1px dashed rgba(27,42,33,.22);font-size:.86em;line-height:1.45;color:var(--pmute)}
+.rcard .why b{color:#8a5d00;margin-right:8px;text-transform:uppercase;letter-spacing:.06em;font-size:.85em}
+.rcard .pg{white-space:nowrap;font-weight:600;color:#8a5d00}
+.rcard.insight{background:#fff8e4;border:2px solid #e8cf8c}
+.rcard.insight .now{font-size:1.15em}
+.rcard.kept .now{font-size:clamp(22px,1.9vw,32px);line-height:1.25;margin:auto 0;padding:18px 22px}
+.rcard.insight>p:last-child{color:var(--pmute)}
+.flag{align-self:flex-start;font:600 12px/1 'Instrument Sans',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);background:var(--gold);border-radius:999px;padding:6px 10px}
+.on .rcard.rv{animation-delay:calc(var(--i)*420ms + 200ms)}
+.on .rcard .arrow path{animation-delay:calc(var(--i)*420ms + 700ms)}
+.rcards.pair .rcard{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px 10px;align-items:center}
+.rcards.pair .rcard>h3,.rcards.pair .rcard>.why{grid-column:1/-1}
+.rcards.pair .rcard .arrow{transform:none;margin:0}
+@media (max-height:760px) and (min-width:901px){.plate .note{padding:8px 16px 8px 18px}.plate .meta{margin-bottom:14px;gap:2px 18px}.plate h2{margin-bottom:.3em}.paper h2{font-size:clamp(32px,3.6vw,56px);margin-bottom:.35em}.rcard{padding:14px 18px;gap:6px}.rcard .why{padding-top:6px}.rcards.pair .rcard{gap:6px 10px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* end */
 .forest{display:flex;align-items:flex-start;justify-content:center;gap:2vw;margin-top:40px}
@@ -125,32 +173,31 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 @keyframes deco-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 @keyframes deco-fall{from{transform:translateY(-3%)}to{transform:translateY(100%)}}
 @keyframes deco-flutter{from{transform:translateX(-18px) rotate(-35deg)}to{transform:translateX(22px) rotate(40deg)}}
-/* topo map: #prologue #method #oviedo */
+/* topo map: #prologue #tools #lens #learned */
 .deco-topo svg{left:-8%;top:-8%;width:116%;height:116%;color:var(--sage);opacity:.08;animation:deco-drift 80s ease-in-out infinite alternate}
-#method .deco-topo svg{animation-delay:-30s}
-#oviedo .deco-topo svg{animation-delay:-55s}
+#tools .deco-topo svg{animation-delay:-30s}
+#lens .deco-topo svg{animation-delay:-55s}
+#learned .deco-topo svg{animation-delay:-12s}
 /* tree rings: #order */
 .deco-rings svg{--r:min(74vw,980px);width:var(--r);height:var(--r);left:calc(70% - var(--r)/2);top:calc(50% - var(--r)/2);color:var(--sage);opacity:.09;animation:deco-spin 300s linear infinite}
-/* corner silhouettes: #upside #upside2 #zellerbach (sprig), #loma #oak #pizza #wheeler (leaf) */
+/* corner silhouettes: #kenneth (sprig), #chino #alpha (leaf) */
 .deco-sprig{top:0;right:0;width:min(48vw,680px);fill:none;stroke:var(--sage);opacity:.1;transform-origin:top right;animation:deco-sway 14s ease-in-out infinite alternate}
 .deco-leaf{fill:currentColor;stroke:var(--bg);color:var(--leaf);opacity:.12;animation:deco-sway 16s ease-in-out infinite alternate}
-#loma .deco-leaf{right:-3vw;bottom:-6%;width:min(30vw,420px);rotate:-32deg;transform-origin:bottom right}
-#oak .deco-leaf{left:-4vw;top:-8%;width:min(26vw,360px);rotate:142deg;transform-origin:top left}
-#pizza .deco-leaf{right:-3vw;bottom:-6%;width:min(26vw,360px);rotate:-32deg;transform-origin:bottom right}
-#wheeler .deco-leaf{left:-4vw;top:-8%;width:min(30vw,420px);rotate:142deg;transform-origin:top left}
+#chino .deco-leaf{right:-3vw;bottom:-6%;width:min(30vw,420px);rotate:-32deg;transform-origin:bottom right}
+#alpha .deco-leaf{left:-4vw;top:-8%;width:min(26vw,360px);rotate:142deg;transform-origin:top left}
 /* falling leaves: .fall (six per tree slide) */
 .fall i{position:absolute;top:0;left:var(--x);width:1px;height:100%;animation:deco-fall var(--t,20s) linear var(--dl,0s) infinite}
 .fall i::before{content:"";position:absolute;left:0;top:0;width:11px;height:17px;border-radius:0 100% 0 100%;background:var(--leaf);opacity:.14;animation:deco-flutter 9s ease-in-out infinite alternate}
 .fall i:nth-child(3n)::before{background:var(--gold)}
 .fall i:nth-child(3n+1)::before{background:var(--sage)}
 .fall i:nth-child(even)::before{animation-duration:11s;animation-direction:alternate-reverse}
-#upside .fall i::before,#upside2 .fall i::before{width:3px;height:22px;border-radius:2px}
-#oak .fall i::before{width:12px;height:15px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%}
+#kenneth .fall i::before{width:3px;height:22px;border-radius:2px}
+#alpha .fall i::before{width:12px;height:15px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%}
 /* revision pages (.paper): notebook lines, margin rule, pressed specimen */
 .deco-paper::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 37px,var(--leaf) 37px 38px);opacity:.13}
 .deco-paper::after{content:"";position:absolute;top:0;bottom:0;left:calc(max(6vw,16px) - 22px);width:2px;background:var(--gold);opacity:.15}
 .deco-press{right:max(3vw,14px);bottom:5%;width:min(20vw,280px);fill:var(--leaf);fill-opacity:.4;stroke:var(--deep);opacity:.14;rotate:-16deg}
-#upside-rev .deco-press{width:min(30vw,420px);bottom:8%;rotate:-8deg}
+#kenneth-rev1 .deco-press,#kenneth-rev2 .deco-press{width:min(30vw,420px);bottom:8%;rotate:-8deg}
 .deco-press .tape{fill:var(--gold);fill-opacity:1;stroke:none}
 /* #value: quotation mark + oak-leaf watermark */
 .deco-quote{position:absolute;left:-1vw;top:-.2em;font:italic 600 clamp(260px,52vw,900px)/1 'Fraunces',Georgia,serif;color:var(--deep);opacity:.08}
@@ -201,24 +248,33 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 .plate figure svg{max-height:56svh}
 .deco-rings svg{--r:min(130vw,820px);left:calc(50% - var(--r)/2);top:calc(70% - var(--r)/2)}
 .deco-sprig{width:70vw}
-#loma .deco-leaf,#oak .deco-leaf,#pizza .deco-leaf,#wheeler .deco-leaf{width:44vw}
+#chino .deco-leaf,#alpha .deco-leaf{width:44vw}
 .forest{flex-wrap:wrap;gap:18px 3vw}
+.rcards,.rcards.two{grid-template-columns:minmax(0,1fr)}
+.rcards.pair .rcard{display:flex}
+.rcards.pair .rcard .arrow{transform:rotate(90deg);margin:10px auto}
 .forest figure{flex:0 0 21%}
-.deco-press,#upside-rev .deco-press{width:36vw}
+.deco-press,#kenneth-rev1 .deco-press,#kenneth-rev2 .deco-press{width:36vw}
 }
 @media (max-width:640px){
+.grid3,.trees,.rcards,.rcards.two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1*max(6vw,16px));padding:4px max(6vw,16px) 10px 0;scrollbar-width:none}
+.grid3::-webkit-scrollbar,.trees::-webkit-scrollbar,.rcards::-webkit-scrollbar{display:none}
+.grid3>*,.trees>*,.rcards>*{flex:0 0 86%;scroll-snap-align:start}
+.notes{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*max(6vw,16px));padding-right:max(6vw,16px);scrollbar-width:none}
+.notes>.note{flex:0 0 82%;scroll-snap-align:start}
+.plate figure svg{max-height:36svh}
 .ledger{grid-template-columns:minmax(0,1fr)}
 .rev{grid-template-columns:minmax(0,1fr);gap:8px}
 .rev.head{display:none}
 .arrow{transform:rotate(90deg);margin:0 auto}
-.forest{flex-wrap:wrap;gap:14px 4%}
-.forest figure{flex:0 0 29%}
+.forest{flex-wrap:wrap;gap:12px 4%}
+.forest figure{flex:0 0 21%}
 .forest figcaption{font-size:14px;line-height:1.25}
 .forest figcaption b{font-size:12.5px}
 #fs{display:none}
 .deco-paper::after{display:none}
 .deco-sprig{width:84vw}
-.deco-press,#upside-rev .deco-press{width:44vw;bottom:2%}
+.deco-press,#kenneth-rev1 .deco-press,#kenneth-rev2 .deco-press{width:44vw;bottom:2%}
 .deco-oakmark{width:50vw}
 }
 </style>
@@ -234,6 +290,7 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 
 <button id="fs" type="button">Present</button>
 <nav class="dots" id="dots" aria-label="Sections"></nav>
+<dialog id="zoom" aria-label="Enlarged tree drawing"><button type="button" class="x" aria-label="Close">Close</button><svg class="zart" viewBox="0 0 600 700" aria-hidden="true"></svg><h3></h3><p></p></dialog>
 
 <section id="home" data-t="Trees of the Golden Bear">
 <canvas id="leaves" aria-hidden="true"></canvas>
@@ -261,41 +318,39 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 </div>
 </section>
 
-<section id="method" data-t="Method">
+<section id="tools" data-t="Three tools from Oviedo">
 <div class="deco deco-topo" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#d-topo" width="1600" height="1000" transform="translate(1600 0) scale(-1 1)"/></svg></div>
 <div class="wrap">
-<p class="lab rv">Method</p>
-<h2 class="rv" style="--i:1">Firsthand, sensory observation</h2>
+<p class="lab rv">Our method</p>
+<h2 class="rv" style="--i:1">Three tools we borrowed from Oviedo</h2>
 <div class="grid3">
 <div class="card rv" style="--i:2">
 <svg viewBox="0 0 300 150" aria-hidden="true"><rect x="70" y="8" width="160" height="134" rx="8" fill="#e9ecdc"/><g stroke="#8a5d00" stroke-width="3" stroke-linecap="round"><path class="br" pathLength="1" d="M92 40H200" style="--d:.4s"/><path class="br" pathLength="1" d="M92 64H180" style="--d:.6s"/><path class="br" pathLength="1" d="M92 88H206" style="--d:.8s"/><path class="br" pathLength="1" d="M92 112H160" style="--d:1s"/></g><circle cx="216" cy="112" r="14" fill="#FDB515" class="pp" style="--d:1.2s"/></svg>
-<h3>Record the visit</h3><p>Date, time, weather and the exact campus spot, so every entry ties to a real visit.</p></div>
+<span class="cite">Oviedo, 3–4</span><h3>Eyewitness authority</h3><p>He writes only what he saw himself. For us that meant cutting every guess and saying what we couldn’t confirm.</p></div>
 <div class="card rv" style="--i:3">
-<svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#a9c4a0" stroke-width="3"><circle cx="60" cy="75" r="52" class="br" pathLength="1" style="--d:.3s"/><circle cx="168" cy="75" r="34" class="br" pathLength="1" style="--d:.6s"/><circle cx="248" cy="75" r="20" class="br" pathLength="1" style="--d:.9s"/></g><path d="M60 110V58M60 70l-14-12M60 64l16-14" stroke="#c49a6c" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="60" cy="48" r="18" fill="#4f8a5b" class="pp" style="--d:.5s"/><path d="M156 52v46M168 50v50M180 54v42" stroke="#c49a6c" stroke-width="4" stroke-linecap="round"/><path d="M248 62c10 6 10 20 0 26c-10-6-10-20 0-26z" fill="#4f8a5b" class="pp" style="--d:1.1s"/></svg>
-<h3>Go from big to small</h3><p>Overall scale first, then trunk and bark, then leaves and anything the tree produces.</p></div>
-<div class="card rv" style="--i:4">
 <svg viewBox="0 0 300 150" aria-hidden="true"><g class="pp" style="--d:.4s"><rect x="14" y="70" width="112" height="44" rx="8" fill="#FDB515"/><rect x="24" y="78" width="18" height="14" fill="#173126"/><rect x="48" y="78" width="18" height="14" fill="#173126"/><rect x="72" y="78" width="18" height="14" fill="#173126"/><circle cx="38" cy="116" r="9" fill="#0f1f17"/><circle cx="104" cy="116" r="9" fill="#0f1f17"/></g><path class="br" pathLength="1" d="M160 120V30H200M160 72H190" stroke="#f2efe3" stroke-width="10" fill="none" stroke-linecap="round" style="--d:.7s"/><path class="br" pathLength="1" d="M226 30l20 22-20 22 20 22-20 22" stroke="#a9c4a0" stroke-width="5" fill="none" stroke-linejoin="round" style="--d:1s"/></svg>
-<h3>Use everyday comparisons</h3><p>Height in school buses, a trunk shaped like a letter, bark cracked like folded paper.</p></div>
+<span class="cite">Oviedo, 80</span><h3>Legibility</h3><p>He explains the mammee through a wild pear and chestnuts. We used school buses, folded paper and coffee with cream.</p></div>
+<div class="card rv" style="--i:4">
+<svg viewBox="0 0 300 150" aria-hidden="true"><path class="br" pathLength="1" d="M150 140V28M104 140h92" stroke="#f2efe3" stroke-width="6" fill="none" stroke-linecap="round" style="--d:.3s"/><path class="br" pathLength="1" d="M74 48L226 28" stroke="#c49a6c" stroke-width="6" fill="none" stroke-linecap="round" style="--d:.6s"/><path class="br" pathLength="1" d="M74 48l-26 46h52zM226 28l-26 46h52z" stroke="#a9c4a0" stroke-width="3" fill="none" stroke-linejoin="round" style="--d:.9s"/><circle class="pp" cx="74" cy="82" r="11" fill="#FDB515" style="--d:1.2s"/><path class="pp" d="M226 52c10 6 10 20 0 26c-10-6-10-20 0-26z" fill="#4f8a5b" style="--d:1.3s"/></svg>
+<span class="cite">Almost every entry</span><h3>A verdict on usefulness</h3><p>He judges every plant by food, medicine or wood.</p><p class="punch">This is where his method broke.</p></div>
 </div>
 </div>
 </section>
 
-<section id="oviedo" data-t="Adapting Oviedo">
+<section id="lens" data-t="Where Oviedo’s lens breaks">
 <div class="deco deco-topo" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#d-topo" width="1600" height="1000" transform="rotate(180 800 500)"/></svg></div>
 <div class="wrap">
-<p class="lab rv">Our model</p>
-<h2 class="rv" style="--i:1">Adapting Oviedo’s <i>Natural History of the West Indies</i></h2>
+<p class="lab rv">The problem</p>
+<h2 class="rv" style="--i:1">Where Oviedo’s lens breaks</h2>
 <div class="ledger">
-<div class="rv" style="--i:2"><h3>What we keep</h3><ul>
-<li>The eyewitness is the main authority</li>
-<li>Each plant gets its own entry</li>
-<li>Every entry judges the tree’s value to people</li>
-<li>Familiar comparisons make the unfamiliar legible</li></ul></div>
-<div class="brk rv" style="--i:3"><h3>Where we break from him</h3><ul>
-<li>He cataloged an empire’s resources for Europeans</li>
-<li>He passed over plants with no commercial or medicinal use</li>
-<li>We write for students, not for profit</li>
-<li>We record presence, campus history and beauty</li></ul></div>
+<div class="rv" style="--i:2"><h3>Oviedo’s purpose</h3><ul>
+<li>He cataloged the resources of an empire for a European audience</li>
+<li>He often passed over plants with no commercial or medicinal use</li>
+<li>Many of his entries are just one paragraph long</li></ul></div>
+<div class="brk rv" style="--i:3"><h3>Our campus trees</h3><ul>
+<li>Most bear no fruit that students eat</li>
+<li>Most have no wood anyone uses</li>
+<li>So “by his standard they would hardly be worth recording”</li></ul></div>
 </div>
 </div>
 </section>
@@ -309,177 +364,90 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 </div>
 </section>
 
-<section id="order" data-t="Entry structure">
-<div class="deco deco-rings" aria-hidden="true"><svg viewBox="0 0 1000 1000"><use href="#d-rings" width="1000" height="1000"/></svg></div>
-<div class="wrap climb">
-<div>
-<p class="lab rv">Shared structure</p>
-<h2 class="rv" style="--i:1">Every entry climbs the tree in the same order</h2>
-<p class="lead rv" style="--i:2">We name trees by how they look and where they stand, like “The Upside Down Tree,” not by Latin labels. When we don’t know who planted it, how old it is or what species it is, we say so instead of guessing.</p>
-</div>
-<ol class="steps">
-<li data-n="1" style="--i:0">Where it stands<small>Landmarks students already know</small></li>
-<li data-n="2" style="--i:1">Size and shape<small>School buses, letters, four-story buildings</small></li>
-<li data-n="3" style="--i:2">Trunk and bark<small>Color, cracks, scars</small></li>
-<li data-n="4" style="--i:3">Leaves and what it produces<small>Needles, acorns, evergreen leaves</small></li>
-<li data-n="5" style="--i:4">Its use or value<small>Oviedo’s question, our answer</small></li>
-<li data-n="6" style="--i:5">What remains unknown<small>Said plainly, never guessed</small></li>
-</ol>
-</div>
-</section>
-
-<section id="upside" data-t="The Upside Down Tree">
+<section id="kenneth" data-t="Kenneth’s trees">
 <div class="deco deco-plate" aria-hidden="true"><svg class="deco-sprig" viewBox="0 -20 620 360"><use href="#d-needles" x="0" y="-20" width="620" height="360"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t1" viewBox="0 0 600 700" role="img" aria-label="Drawing of the Upside Down Tree with branches hanging down"></svg></figure>
-<div>
-<p class="lab rv">Entry 1 · Kenneth Yang</p>
-<h2 class="rv" style="--i:1">The Upside Down Tree</h2>
-<dl class="meta rv" style="--i:2"><dt>When</dt><dd>Sept 20, 2026, around 5:10 p.m.</dd><dt>Where</dt><dd>In front of California Hall, seen from the grass between Moffitt and VLSB</dd><dt>Weather</dt><dd>About 64°F, cloudy, windy</dd></dl>
-<div class="notes" data-for="t1">
-<button class="note rv" style="--i:3" data-part="drape"><b>“Falling toward the ground”</b><span>Branches reach outward and hang down instead of growing toward the sky.</span></button>
-<button class="note rv" style="--i:4" data-part="frame"><b>Shaped like the letter F</b><span>A thick, straight trunk with branches heading off in different directions.</span></button>
-<button class="note rv" style="--i:5" data-part="bark"><b>“Wrinkles in folded paper”</b><span>Cracks running down the dark brown bark.</span></button>
-<button class="note rv" style="--i:6" data-part="tips"><b>Needles in groups</b><span>Green, gray-green and yellowish tips; some branches gray and bare.</span></button>
-</div>
-<p class="tip rv" style="--i:7">Point at a note to find it on the tree.</p>
+<div class="wrap">
+<p class="lab rv">Kenneth Yang</p>
+<h2 class="rv" style="--i:1">Kenneth’s three trees</h2>
+<div class="trees">
+<article class="tcard rv" style="--i:2" data-tree="upside"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Upside Down Tree"><svg viewBox="0 0 600 700" data-tree="upside" aria-hidden="true"></svg></button><h3>The Upside Down Tree</h3><p class="where">California Hall · Sept 20, 2026</p><p>Its branches hang like a tree “falling toward the ground.”</p></article>
+<article class="tcard rv" style="--i:3" data-tree="pizza"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Canopy Pizza Tree"><svg viewBox="0 0 600 700" data-tree="pizza" aria-hidden="true"></svg></button><h3>The Canopy Pizza Tree</h3><p class="where">Artichoke Pizza, Durant Ave · Oct 29, 2026</p><p>Its branches form “a natural umbrella” over the sidewalk.</p></article>
+<article class="tcard rv" style="--i:4" data-tree="upside2"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Upside Down Tree 2.0"><svg viewBox="0 0 600 700" data-tree="upside2" aria-hidden="true"></svg></button><h3>The Upside Down Tree 2.0</h3><p class="where">California Hall · Nov 17, 2026</p><p>An Atlas cedar from northern Africa: “we are both externals in the Bear Territory.”</p></article>
 </div>
 </div>
 </section>
 
-<section id="upside-rev" class="paper" data-t="Kenneth’s revisions">
+<section id="kenneth-rev1" class="paper" data-t="Kenneth’s revisions, 1 of 2">
 <div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="0 -20 620 360"><use href="#d-needles" x="0" y="-20" width="620" height="360"/><rect class="tape" x="436" y="8" width="58" height="20" rx="2" transform="rotate(-6 465 18)"/><rect class="tape" x="221" y="42" width="58" height="20" rx="2" transform="rotate(8 250 52)"/></svg></div>
 <div class="wrap">
-<p class="lab rv">Kenneth’s revisions</p>
+<p class="lab rv">Kenneth’s revisions · 1 of 2</p>
 <h2 class="rv" style="--i:1">From first impression to field guide</h2>
-<div class="revs">
-<div class="rev head"><span>Change</span><span>Original log</span><span></span><span>Revised entry</span></div>
-<div class="rev rv" style="--i:2"><p class="what">Regrouped details</p><p class="was">Trunk came after the needles; bare branches tacked on at the end</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:1"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Trunk and bark in paragraph two, every needle detail together in three</p></div>
-<div class="rev rv" style="--i:3"><p class="what">Added a comparison</p><p class="was">“The bark is dark brown and really rough”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:2"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">“cracks running down it like wrinkles in folded paper”</p></div>
-<div class="rev rv" style="--i:4"><p class="what">Cut assumptions</p><p class="was">“probably planted” by the builders; “Some parts look dead”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:3"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">“Some branches were gray and bare”</p></div>
-<div class="rev rv" style="--i:5"><p class="what">Spoke to the reader</p><p class="was">People walking nearby were just background</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:4"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">“If you pass California Hall, look for the branches hanging down”</p></div>
-</div>
-<p class="keep rv" style="--i:6">Kept from the original voice: branches “falling toward the ground instead of growing toward the sky,” which gave the tree its name, and the letter F.</p>
-</div>
-</section>
-
-<section id="pizza" data-t="The Canopy Pizza Tree">
-<div class="deco deco-plate" aria-hidden="true"><svg class="deco-leaf" viewBox="-90 -110 180 245"><use href="#d-oak" x="-90" y="-110" width="180" height="245"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t4" viewBox="0 0 600 700" role="img" aria-label="Drawing of a thick trunk bending toward the street under a wide canopy, beside a lit storefront, a bench and a streetlight"></svg></figure>
-<div>
-<p class="lab rv">Entry 2 · Kenneth Yang</p>
-<h2 class="rv" style="--i:1">The Canopy Pizza Tree</h2>
-<dl class="meta rv" style="--i:2"><dt>When</dt><dd>Oct 29, 2026, around 8 p.m.</dd><dt>Where</dt><dd>Outside Artichoke Pizza on Durant Avenue</dd><dt>Weather</dt><dd>About 57°F</dd></dl>
-<div class="notes" data-for="t4">
-<button class="note rv" style="--i:3" data-part="canopy"><b>“A natural umbrella”</b><span>Branches cover almost the whole sidewalk under countless small leaves.</span></button>
-<button class="note rv" style="--i:4" data-part="trunk"><b>Bending toward the street</b><span>A thick trunk with rough, cracked, dark brown and gray bark.</span></button>
-<button class="note rv" style="--i:5" data-part="glow"><b>Under the streetlights</b><span>Some leaves appear brighter than others, while some look almost black.</span></button>
-<button class="note rv" style="--i:6" data-part="street"><b>Part of the street</b><span>Branches grow so close to the buildings the tree looks attached.</span></button>
-</div>
-<p class="tip rv" style="--i:7">Its value: shade during the day and some shelter when it rains. Nobody needs to tell people to gather underneath it.</p>
+<div class="rcards">
+<article class="rcard rv" style="--i:2"><h3>From the whole shape to details</h3><p class="was"><span class="sr">Original: </span>“The trunk is really thick” came after the needles; bare branches came back at the end</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>Trunk and bark in paragraph two, then “The small needles grew in groups all along the branches.”</p><p class="why"><b>Why</b>Oviedo builds on firsthand observation <span class="pg">(3–4)</span>; the order leads readers “from the tree’s general shape to smaller details they can look for themselves.”</p></article>
+<article class="rcard rv" style="--i:3"><h3>Legibility</h3><p class="was"><span class="sr">Original: </span>“The bark is dark brown and really rough”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“Its dark brown bark had cracks running down it like wrinkles in folded paper.”</p><p class="why"><b>Why</b>Like Oviedo comparing the mammee to a wild pear and chestnuts <span class="pg">(80)</span>, it gives readers “another way to imagine how those cracks looked.”</p></article>
+<article class="rcard rv" style="--i:4"><h3>Cut the assumptions</h3><p class="was"><span class="sr">Original: </span>“The people who built the California Hall probably planted it.” · “Some parts look dead”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>Planting claim removed · “Some branches were gray and bare”</p><p class="why"><b>Why</b>Oviedo’s eyewitness rule <span class="pg">(3–4)</span>: “I could not identify who planted the tree just by looking at the area around it.”</p></article>
 </div>
 </div>
 </section>
 
-<section id="upside2" data-t="The Upside Down Tree 2.0">
-<div class="deco deco-plate" aria-hidden="true"><svg class="deco-sprig" viewBox="0 -20 620 360"><use href="#d-needles" x="0" y="-20" width="620" height="360"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t5" viewBox="0 0 600 700" role="img" aria-label="Drawing of the Upside Down Tree in November, with yellow and brown autumn trees behind it"></svg></figure>
-<div>
-<p class="lab rv">Entry 3 · Kenneth Yang</p>
-<h2 class="rv" style="--i:1">The Upside Down Tree 2.0</h2>
-<dl class="meta rv" style="--i:2"><dt>When</dt><dd>Nov 17, 2026, around 4 p.m.</dd><dt>Where</dt><dd>Between Moffitt and VLSB, facing California Hall</dd><dt>Weather</dt><dd>About 60°F, cloudy, a little wind</dd></dl>
-<div class="notes" data-for="t5">
-<button class="note rv" style="--i:3" data-part="drape"><b>An Atlas cedar, and evergreen</b><span>From the Atlas Mountains of northern Africa: “we are both externals in the Bear Territory.”</span></button>
-<button class="note rv" style="--i:4" data-part="neighbors"><b>The trees around it changed more</b><span>Now yellow and brown; its gray-green needles fit in among them.</span></button>
-<button class="note rv" style="--i:5" data-part="frame"><b>The same letter F</b><span>Changed “very little, almost nothing”; still some bare gray branches.</span></button>
-<button class="note rv" style="--i:6" data-part="tips"><b>Ends still curl back up</b><span>Most branches hang down; some ends curl back toward the sky.</span></button>
-</div>
-<p class="tip rv" style="--i:7">“A tree’s appearance also depends on what surrounds it.”</p>
+<section id="kenneth-rev2" class="paper" data-t="Kenneth’s revisions, 2 of 2">
+<div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="0 -20 620 360"><use href="#d-needles" x="0" y="-20" width="620" height="360"/><rect class="tape" x="436" y="8" width="58" height="20" rx="2" transform="rotate(-6 465 18)"/><rect class="tape" x="221" y="42" width="58" height="20" rx="2" transform="rotate(8 250 52)"/></svg></div>
+<div class="wrap">
+<p class="lab rv">Kenneth’s revisions · 2 of 2</p>
+<h2 class="rv" style="--i:1">Talking to the reader, keeping what worked</h2>
+<div class="rcards">
+<article class="rcard rv" style="--i:2"><h3>Spoke to the reader</h3><p class="was"><span class="sr">Original: </span>People walking and sitting nearby were only part of the surroundings</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“If you pass California Hall, look for the branches hanging down”</p><p class="why"><b>Why</b>“By using ‘you,’ I give readers a way to take part in the observation.”</p></article>
+<article class="rcard rv" style="--i:3"><h3>Kept the best original detail</h3><p class="was"><span class="sr">Original: </span>“falling toward the ground instead of growing toward the sky”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“it looked like a tree falling toward the ground”</p><p class="why"><b>Why</b>It gave the tree its name, and “revising an entry also means highlighting the original detail.”</p></article>
+<article class="rcard rv" style="--i:4"><h3>Same rule, new entries</h3><p class="was"><span class="sr">Original: </span>Canopy log: “Maybe someone planted it to provide shade for the sidewalk”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“I do not know if the tree was planted before or after the buildings around it” · 2.0: “a tree’s appearance also depends on what surrounds it”</p><p class="why"><b>Why</b>The eyewitness rule <span class="pg">(3–4)</span> carried into every entry: say what you saw, admit what you don’t know.</p></article>
 </div>
 </div>
 </section>
 
-<section id="loma" data-t="The Great Tree of La Loma">
+<section id="chino" data-t="Chino’s trees">
 <div class="deco deco-plate" aria-hidden="true"><svg class="deco-leaf" viewBox="-100 -175 200 350"><use href="#d-loma" x="-100" y="-175" width="200" height="350"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t2" viewBox="0 0 600 700" role="img" aria-label="Drawing of a huge tree with twisting upper branches, rising above four-story buildings at sunset"></svg></figure>
-<div>
-<p class="lab rv">Entry 4 · Chino Sawatyanont</p>
-<h2 class="rv" style="--i:1">Of the Great Tree That Stands in La Loma</h2>
-<dl class="meta rv" style="--i:2"><dt>When</dt><dd>Sunday, Sept 20, 2026, about 6:30 p.m., at sunset</dd><dt>Where</dt><dd>La Loma, Foothill</dd></dl>
-<div class="notes" data-for="t2">
-<button class="note rv" style="--i:3" data-part="houses"><b>Taller than a four-story building</b><span>Its top stands far above the roofs of Foothill.</span></button>
-<button class="note rv" style="--i:4" data-part="bark"><b>“Like coffee with cream poured in but not yet stirred”</b><span>Ridges “like the ridges on the shell of a walnut,” and old ant holes.</span></button>
-<button class="note rv" style="--i:5" data-part="trunk"><b>“Like a towel being wrung out”</b><span>Small branches, straight at first, twisting near the top.</span></button>
-<button class="note rv" style="--i:6" data-part="crown"><b>Green through the cold months</b><span>Green with patches of yellow and brown, even in the cold months.</span></button>
-</div>
-<p class="tip rv" style="--i:7">Its value: shade when the sun is very hot. If it ever grows into the buildings, “the men of this place would have to choose whether the tree or the building should remain.”</p>
+<div class="wrap">
+<p class="lab rv">Chino Sawatyanont</p>
+<h2 class="rv" style="--i:1">Chino’s three trees</h2>
+<div class="trees">
+<article class="tcard rv" style="--i:2" data-tree="loma"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Great Tree of La Loma"><svg viewBox="0 0 600 700" data-tree="loma" aria-hidden="true"></svg></button><h3>The Great Tree of La Loma</h3><p class="where">La Loma, Foothill · Sept 20, 2026, sunset</p><p>“Taller than a building of four stories.”</p></article>
+<article class="tcard rv" style="--i:3" data-tree="wheeler"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Twisted Tree before Wheeler Hall"><svg viewBox="0 0 600 700" data-tree="wheeler" aria-hidden="true"></svg></button><h3>The Twisted Tree before Wheeler Hall</h3><p class="where">In front of Wheeler Hall</p><p>Its trunk twists “like a rope that has been wound tightly upon itself.”</p></article>
+<article class="tcard rv" style="--i:4" data-tree="zellerbach"><button type="button" class="zoom" aria-label="Enlarge the drawing of The Orange Tree beside Zellerbach"><svg viewBox="0 0 600 700" data-tree="zellerbach" aria-hidden="true"></svg></button><h3>The Orange Tree beside Zellerbach</h3><p class="where">Beside Zellerbach Hall · late afternoon</p><p>Burnt orange, “almost the color of rust.”</p></article>
 </div>
 </div>
 </section>
 
-<section id="loma-rev" class="paper" data-t="Chino’s revisions">
+<section id="chino-rev1" class="paper" data-t="Chino’s revisions, 1 of 2">
 <div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="-100 -175 200 350"><use href="#d-loma" x="-100" y="-175" width="200" height="350"/><rect class="tape" x="-29" y="128" width="58" height="20" rx="2" transform="rotate(10 0 138)"/><rect class="tape" x="9" y="-122" width="58" height="20" rx="2" transform="rotate(-32 38 -112)"/></svg></div>
 <div class="wrap">
-<p class="lab rv">Chino’s revisions</p>
-<h2 class="rv" style="--i:1">From my thoughts to the tree itself</h2>
-<div class="revs">
-<div class="rev head"><span>Change</span><span>Original log</span><span></span><span>Revised entry</span></div>
-<div class="rev rv" style="--i:2"><p class="what">Date and time first</p><p class="was">Buried mid-sentence: “the sunset at 6:30 PM on a Sunday, 20th of September, 2026”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:1"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Second sentence: “I saw it on a Sunday, the twentieth of September in the year 2026”</p></div>
-<div class="rev rv" style="--i:3"><p class="what">Cut unprovable claims</p><p class="was">“now centuries old”; “Planted along with the creation of UC Berkeley”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:2"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">“I cannot confirm this… I write only what I have seen”</p></div>
-<div class="rev rv" style="--i:4"><p class="what">A plain verdict on its use</p><p class="was">Shade became “a strong symbol for a symbiotic relationship between man and nature”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:3"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">“a good and agreeable tree, though not a profitable one”</p></div>
-<div class="rev rv" style="--i:5"><p class="what">Everyday comparisons</p><p class="was">Carvings worn “like showing off an ornament”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:4"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Coffee and cream, the shell of a walnut, a towel being wrung out</p></div>
-</div>
-<p class="keep rv" style="--i:6">Kept: the sunset that first lit the tree, and the closing question, now a statement. Like Oviedo’s mammee and wild pear, each comparison points to something readers already know.</p>
-</div>
-</section>
-
-<section id="wheeler" data-t="The Twisted Tree of Wheeler Hall">
-<div class="deco deco-plate" aria-hidden="true"><svg class="deco-leaf" viewBox="-100 -175 200 350"><use href="#d-loma" x="-100" y="-175" width="200" height="350"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t6" viewBox="0 0 600 700" role="img" aria-label="Drawing of a low, wide tree with a rope-twisted trunk and flat, cupped branches on dry gray gravel in front of Wheeler Hall"></svg></figure>
-<div>
-<p class="lab rv">Entry 5 · Chino Sawatyanont</p>
-<h2 class="rv" style="--i:1">Of the Twisted Tree That Stands Before Wheeler Hall</h2>
-<dl class="meta rv" style="--i:2"><dt>Where</dt><dd>In front of Wheeler Hall, where students go to take their exams</dd><dt>Ground</dt><dd>Dry and gray, dirt and gravel</dd></dl>
-<div class="notes" data-for="t6">
-<button class="note rv" style="--i:3" data-part="trunk"><b>Twisted “like a rope”</b><span>Wound tightly upon itself; it does not rise straight.</span></button>
-<button class="note rv" style="--i:4" data-part="branches"><b>Wider than it is tall</b><span>Branches spread flat, almost parallel to the ground.</span></button>
-<button class="note rv" style="--i:5" data-part="leaves"><b>Shaped almost like a cup</b><span>Diagonal leaves; whatever rain falls is caught and little is lost.</span></button>
-<button class="note rv" style="--i:6" data-part="ground"><b>Dry gray gravel</b><span>Nothing else green grows near it; the tree seems made for little rain.</span></button>
-</div>
-<p class="tip rv" style="--i:7">Its value: shelter before the computer science exam, “which they fear greatly.”</p>
+<p class="lab rv">Chino’s revisions · 1 of 2</p>
+<h2 class="rv" style="--i:1">From the story I imagined to what I saw</h2>
+<div class="rcards">
+<article class="rcard rv" style="--i:2"><h3>Date and time first</h3><p class="was"><span class="sr">Original: </span>Mid-sentence: “the sunset at 6:30 PM on a Sunday, 20th of September, 2026, beautifully illuminates the tree”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“I saw it on a Sunday, the twentieth of September in the year 2026, at about half past six in the evening”</p><p class="why"><b>Why</b>“Putting it first makes it clear this is an eyewitness account.”</p></article>
+<article class="rcard rv" style="--i:3"><h3>Cut unprovable claims</h3><p class="was"><span class="sr">Original: </span>“now centuries old” · “Planted along with the creation of UC Berkeley”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“I cannot confirm this, for I have no way of knowing how many years it has stood, and I write only what I have seen.”</p><p class="why"><b>Why</b>“Oviedo builds his authority on being an eyewitness <span class="pg">(3–4)</span>, so he separates what he’s seen from what he’s heard.”</p></article>
+<article class="rcard rv" style="--i:4"><h3>A plain verdict on use</h3><p class="was"><span class="sr">Original: </span>“a strong symbol for a symbiotic relationship between man and nature”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“a good and agreeable tree, though not a profitable one” · “Not every tree must feed a man to be worth something to him.”</p><p class="why"><b>Why</b>“Oviedo almost always tells the reader if a plant is good for food, medicine, or wood.” Chino gives the verdict, then widens it.</p></article>
 </div>
 </div>
 </section>
 
-<section id="zellerbach" data-t="The Orange Tree of Zellerbach Hall">
-<div class="deco deco-plate" aria-hidden="true"><svg class="deco-sprig" viewBox="0 -20 620 360"><use href="#d-needles" x="0" y="-20" width="620" height="360"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
-<div class="wrap plate">
-<figure class="rv"><svg id="t7" viewBox="0 0 600 700" role="img" aria-label="Drawing of a thin, cone-shaped burnt-orange tree glowing at the top, beside a three-story glass building, with deep green trees behind"></svg></figure>
-<div>
-<p class="lab rv">Entry 6 · Chino Sawatyanont</p>
-<h2 class="rv" style="--i:1">Of the Orange Tree That Stands Beside Zellerbach Hall</h2>
-<dl class="meta rv" style="--i:2"><dt>When</dt><dd>Late afternoon, as the sun was setting</dd><dt>Where</dt><dd>Beside Zellerbach Hall, near the MLK Student Center</dd></dl>
-<div class="notes" data-for="t7">
-<button class="note rv" style="--i:3" data-part="glow"><b>“Like a fire burning at the top”</b><span>Burnt orange, “almost the color of rust,” shining in the setting sun.</span></button>
-<button class="note rv" style="--i:4" data-part="branches"><b>“Like a tree drawn in a cartoon”</b><span>About three stories tall, thin, narrowing evenly to a point.</span></button>
-<button class="note rv" style="--i:5" data-part="leaves"><b>“Like the fringe on a shawl”</b><span>Small, soft, feathery leaves hang in clusters and move with even a little wind.</span></button>
-<button class="note rv" style="--i:6" data-part="moss"><b>Moss on the bark</b><span>A sign that the tree has stood in this place for some time.</span></button>
-</div>
-<p class="tip rv" style="--i:7">Its value: color among concrete and glass, seen through the MLK Student Center windows: “a good and beautiful tree.”</p>
+<section id="chino-rev2" class="paper" data-t="Chino’s revisions, 2 of 2">
+<div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="-100 -175 200 350"><use href="#d-loma" x="-100" y="-175" width="200" height="350"/><rect class="tape" x="-29" y="128" width="58" height="20" rx="2" transform="rotate(10 0 138)"/><rect class="tape" x="9" y="-122" width="58" height="20" rx="2" transform="rotate(-32 38 -112)"/></svg></div>
+<div class="wrap">
+<p class="lab rv">Chino’s revisions · 2 of 2</p>
+<h2 class="rv" style="--i:1">Writing in Oviedo’s own voice</h2>
+<div class="rcards">
+<article class="rcard rv" style="--i:2"><h3>Everyday comparisons</h3><p class="was"><span class="sr">Original: </span>Carvings worn “like showing off an ornament”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“like coffee with cream poured in but not yet stirred” · “like the ridges on the shell of a walnut” · “like a towel being wrung out”</p><p class="why"><b>Why</b>Like the mammee compared to a wild pear and chestnuts <span class="pg">(80)</span>: anyone “can still picture coffee and cream or a wrung-out towel.”</p></article>
+<article class="rcard rv" style="--i:3"><h3>Oviedo’s chapter titles</h3><p class="was"><span class="sr">Original: </span>A journal that opens “One can stare and only wonder…”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“Of the Great Tree That Stands in La Loma” · “Of the Twisted Tree That Stands Before Wheeler Hall” · “Of the Orange Tree That Stands Beside Zellerbach Hall”</p><p class="why"><b>Why</b>Oviedo names chapters after the plant, so the three read “as parts of one natural history and not three separate journals.”</p></article>
+<article class="rcard rv" style="--i:4"><h3>Questions into admissions</h3><p class="was"><span class="sr">Original: </span>Wheeler: “let its twisted branches speak for themselves?” · Zellerbach: “Will the students who admired it now still notice it then?”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“Whether the tree teaches them anything, I cannot say” · “I write only what I have seen and leave the rest to those who may observe it later.”</p><p class="why"><b>Why</b>The eyewitness rule <span class="pg">(3–4)</span>: each entry ends on what Chino cannot confirm, not on a guess.</p></article>
 </div>
 </div>
 </section>
 
-<section id="oak" data-t="Coastal Live Oak">
+<section id="alpha" data-t="Alpha’s tree">
 <div class="deco deco-plate" aria-hidden="true"><svg class="deco-leaf" viewBox="-90 -110 180 245"><use href="#d-oak" x="-90" y="-110" width="180" height="245"/></svg><div class="fall"><i style="--x:7%;--t:19s;--dl:-2s"></i><i style="--x:23%;--t:24s;--dl:-15s"></i><i style="--x:41%;--t:21s;--dl:-8s"></i><i style="--x:58%;--t:26s;--dl:-20s"></i><i style="--x:74%;--t:18s;--dl:-5s"></i><i style="--x:91%;--t:23s;--dl:-12s"></i></div></div>
 <div class="wrap plate">
-<figure class="rv"><svg id="t3" viewBox="0 0 600 700" role="img" aria-label="Drawing of a coastal live oak beside a stump, with a school bus scale"></svg></figure>
+<figure class="rv"><svg id="t3" data-tree="oak" viewBox="0 0 600 700" role="img" aria-label="Drawing of a coastal live oak beside a stump, with a school bus scale"></svg></figure>
 <div>
-<p class="lab rv">Entry 7 · Alpha Wong</p>
+<p class="lab rv">Alpha Wong</p>
 <h2 class="rv" style="--i:1">Coastal Live Oak</h2>
 <dl class="meta rv" style="--i:2"><dt>When</dt><dd>Oct 10, 2026</dd><dt>Where</dt><dd>Foothill Building 6, near the common room, by a stump and a picnic table</dd><dt>Weather</dt><dd>About 65°F, clouds rolling in before a storm</dd></dl>
 <div class="notes" data-for="t3">
@@ -493,19 +461,43 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 </div>
 </section>
 
-<section id="oak-rev" class="paper" data-t="Alpha’s revisions">
+<section id="alpha-rev1" class="paper" data-t="Alpha’s revisions, 1 of 2">
 <div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="-90 -110 180 245"><use href="#d-oak" x="-90" y="-110" width="180" height="245"/><rect class="tape" x="-29" y="98" width="58" height="20" rx="2" transform="rotate(-8 0 108)"/><rect class="tape" x="-81" y="-68" width="58" height="20" rx="2" transform="rotate(30 -52 -58)"/></svg></div>
 <div class="wrap">
-<p class="lab rv">Alpha’s revisions</p>
+<p class="lab rv">Alpha’s revisions · 1 of 2</p>
 <h2 class="rv" style="--i:1">From poetry to observation</h2>
-<div class="revs">
-<div class="rev head"><span>Change</span><span>Original log</span><span></span><span>Revised entry</span></div>
-<div class="rev rv" style="--i:2"><p class="what">Cut questions and personification</p><p class="was">“Will the tree finally shed its tears?”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:1"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Opens with the date, the building and the weather</p></div>
-<div class="rev rv" style="--i:3"><p class="what">Standardized the form</p><p class="was">“The bark of the tree seems rough”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:2"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Bark up to leaves, measured in school buses and inches</p></div>
-<div class="rev rv" style="--i:4"><p class="what">Added fruit and use</p><p class="was">No mention of acorns or usefulness</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:3"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Acorns feed squirrels; little use next to an apple or orange tree</p></div>
-<div class="rev rv" style="--i:5"><p class="what">Speculation into history</p><p class="was">The “wrath of humans,” trees falling on power lines</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true" style="--i:4"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now">Likely planted with Foothill for native aesthetic appeal</p></div>
+<div class="rcards two pair">
+<article class="rcard rv" style="--i:2"><h3>Questions out, facts in</h3><p class="was"><span class="sr">Original: </span>“Will the tree finally shed its tears?”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“Today is October 10, 2026. It is around 65 degrees Fahrenheit, with the clouds rolling in, ready for a storm.”</p><p class="why"><b>Why</b>Start “from where it was: a specific date and any physical buildings to help locate the tree.”</p></article>
+<article class="rcard rv" style="--i:3"><h3>Standardized the form</h3><p class="was"><span class="sr">Original: </span>“The bark of the tree seems rough.”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“roughly the length of one and a half school buses” · leaves “1 to 3 inches in length”</p><p class="why"><b>Why</b>“From the bottom of the tree to the top,” in units every Berkeley student knows.</p></article>
+<article class="rcard rv" style="--i:4"><h3>Added fruit and use</h3><p class="was"><span class="sr">Original: </span>The logs “didn’t mention the acorns and human usefulness at all”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“acorns for the squirrels’ consumption” · “rather limited compared to fruit-bearing trees, like the Apple or Orange trees”</p><p class="why"><b>Why</b>“My addition to mention the fruit was intentional to follow Oviedo’s framework.”</p></article>
+<article class="rcard rv" style="--i:5"><h3>Speculation into history</h3><p class="was"><span class="sr">Original: </span>The “wrath of humans” · trees that “fall on a road, a house, or a power line”</p><svg class="arrow" viewBox="0 0 48 20" aria-hidden="true"><path pathLength="1" d="M2 10H44M36 3l8 7-8 7"/></svg><p class="now"><span class="sr">Revised: </span>“most likely planted here when the Foothill Housing Complex was created in the 1990s,” for its “aesthetic appeal”</p><p class="why"><b>Why</b>“A more colonial or utilitarian assessment,” the way Oviedo would judge it.</p></article>
 </div>
-<p class="keep rv" style="--i:6">Kept from the original: the core theme that its true purpose would never be answered or known.</p>
+</div>
+</section>
+
+<section id="alpha-rev2" class="paper" data-t="Alpha’s revisions, 2 of 2">
+<div class="deco deco-paper" aria-hidden="true"><svg class="deco-press" viewBox="-90 -110 180 245"><use href="#d-oak" x="-90" y="-110" width="180" height="245"/><rect class="tape" x="-29" y="98" width="58" height="20" rx="2" transform="rotate(-8 0 108)"/><rect class="tape" x="-81" y="-68" width="58" height="20" rx="2" transform="rotate(30 -52 -58)"/></svg></div>
+<div class="wrap">
+<p class="lab rv">Alpha’s revisions · 2 of 2</p>
+<h2 class="rv" style="--i:1">Where the framework fell short</h2>
+<div class="rcards two">
+<article class="rcard insight rv" style="--i:2"><span class="flag">Insight</span><h3>Oviedo’s framework was limiting</h3><p class="now">“Many of the trees detailed in Oviedo are just one paragraph long, which could imply that it’s a known tree or poses less significance.”</p><p>Written in his utilitarian voice, a native oak ends up with “little to no purpose.” So Alpha “had to expand beyond what the Oviedo framework would allow.”</p></article>
+<article class="rcard kept rv" style="--i:3"><h3>Kept from the original</h3><p class="now">“Its true purpose would never be answered or known.”</p><p class="why"><b>Why</b>The one question from the original logs Alpha kept as “the core theme.”</p></article>
+</div>
+</div>
+</section>
+
+<section id="learned" data-t="What we learned">
+<div class="deco deco-topo" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#d-topo" width="1600" height="1000"/></svg></div>
+<div class="wrap">
+<p class="lab rv">What we learned</p>
+<h2 class="rv" style="--i:1">Three findings</h2>
+<div class="grid3">
+<div class="card rv" style="--i:2"><span class="num">1</span><h3>The eyewitness rule cut our stories</h3><p>It made us cut the stories we invented and admit what we didn’t know: “I write only what I have seen.”</p></div>
+<div class="card rv" style="--i:3"><span class="num">2</span><h3>Legibility works</h3><p>Everyday comparisons make a tree findable: school buses, folded paper, coffee with cream.</p></div>
+<div class="card rv" style="--i:4"><span class="num">3</span><h3>Oviedo’s idea of value doesn’t fit</h3><p>Campus trees give shade, color, a place to gather and a reason to slow down.</p></div>
+</div>
+<p class="aside rv" style="--i:5">And a small one: several of our trees came from somewhere else. The Atlas cedar is from northern Africa, and the Wheeler tree was “brought to it and made to grow in a place that was strange to it.” Many students “have also come from far away.”</p>
 </div>
 </section>
 
@@ -521,13 +513,13 @@ svg .hl circle,svg .hl rect,svg .hl ellipse,svg .hl .fillp{fill:var(--gold)!impo
 <h2 class="big rv" style="--i:1">Slow down long enough to notice these trees.</h2>
 <p class="lead rv" style="--i:2">Next time you pass California Hall, Durant Avenue, La Loma, Wheeler Hall, Zellerbach or Foothill Building 6, look up. Thank you!</p>
 <div class="forest">
-<figure class="rv" style="--i:3"><svg id="e1" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Upside Down Tree<b>Kenneth Yang</b></figcaption></figure>
-<figure class="rv" style="--i:3"><svg id="e4" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Canopy Pizza Tree<b>Kenneth Yang</b></figcaption></figure>
-<figure class="rv" style="--i:4"><svg id="e5" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Upside Down Tree 2.0<b>Kenneth Yang</b></figcaption></figure>
-<figure class="rv" style="--i:4"><svg id="e2" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Great Tree of La Loma<b>Chino Sawatyanont</b></figcaption></figure>
-<figure class="rv" style="--i:5"><svg id="e6" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Twisted Tree of Wheeler Hall<b>Chino Sawatyanont</b></figcaption></figure>
-<figure class="rv" style="--i:5"><svg id="e7" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Orange Tree of Zellerbach Hall<b>Chino Sawatyanont</b></figcaption></figure>
-<figure class="rv" style="--i:6"><svg id="e3" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>Coastal Live Oak<b>Alpha Wong</b></figcaption></figure>
+<figure class="rv" style="--i:3"><svg id="e1" data-tree="upside" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Upside Down Tree<b>Kenneth Yang</b></figcaption></figure>
+<figure class="rv" style="--i:3"><svg id="e4" data-tree="pizza" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Canopy Pizza Tree<b>Kenneth Yang</b></figcaption></figure>
+<figure class="rv" style="--i:4"><svg id="e5" data-tree="upside2" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Upside Down Tree 2.0<b>Kenneth Yang</b></figcaption></figure>
+<figure class="rv" style="--i:4"><svg id="e2" data-tree="loma" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Great Tree of La Loma<b>Chino Sawatyanont</b></figcaption></figure>
+<figure class="rv" style="--i:5"><svg id="e6" data-tree="wheeler" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Twisted Tree before Wheeler Hall<b>Chino Sawatyanont</b></figcaption></figure>
+<figure class="rv" style="--i:5"><svg id="e7" data-tree="zellerbach" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>The Orange Tree beside Zellerbach<b>Chino Sawatyanont</b></figcaption></figure>
+<figure class="rv" style="--i:6"><svg id="e3" data-tree="oak" viewBox="0 0 600 700" aria-hidden="true"></svg><figcaption>Coastal Live Oak<b>Alpha Wong</b></figcaption></figure>
 </div>
 </div>
 </section>
@@ -714,9 +706,19 @@ function zellerbach(){
 }
 
 $('#heroTree').innerHTML=heroTree();
-const T={t1:upside(),t2:loma(),t3:oak(),t4:pizza(),t5:upside2(),t6:wheeler(),t7:zellerbach()};
-Object.entries(T).forEach(([id,s])=>{$('#'+id).innerHTML=s});
-for(let k=1;k<=7;k++)$('#e'+k).innerHTML=T['t'+k];
+const G={upside,pizza,upside2,loma,wheeler,zellerbach,oak},T={};
+const art=k=>T[k]||(T[k]=G[k]());
+$$('svg[data-tree]').forEach(s=>{s.innerHTML=art(s.dataset.tree)});
+
+/* tree cards: hover grows the drawing, click (or Enter on it) opens it large */
+const zd=$('#zoom');
+$$('.tcard').forEach(c=>c.addEventListener('click',()=>{
+  zd.querySelector('.zart').innerHTML=art(c.dataset.tree);
+  zd.querySelector('h3').textContent=c.querySelector('h3').textContent;
+  zd.querySelector('p').textContent=c.querySelector('.where').textContent;
+  zd.showModal();
+}));
+zd.addEventListener('click',e=>{if(e.target===zd||e.target.closest('.x'))zd.close()});
 
 /* the quote arrives word by word */
 const q=$('#q');q.innerHTML=q.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
@@ -751,6 +753,7 @@ const go=d=>{const y=window.scrollY,tops=secs.map(s=>s.getBoundingClientRect().t
 addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   const k=e.key;
+  if(zd.open){if(['ArrowDown','ArrowRight','PageDown','ArrowUp','ArrowLeft','PageUp',' '].includes(k)&&(k!==' '||e.target.tagName!=='BUTTON'))e.preventDefault();return}
   if(['ArrowDown','ArrowRight','PageDown'].includes(k)||(k===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();go(1)}
   else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(-1)}
 });
